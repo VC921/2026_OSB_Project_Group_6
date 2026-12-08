@@ -1,0 +1,21 @@
+미션 목표
+=========
+
+성의 대연회장(Castle/Great_hall)에 있는 깃발 파일 4개(standard_1~standard_4)를 보관함(~/Forest/Hut/Chest)으로 복사하세요. 대연회장의 원본 파일은 그대로 유지되어야 합니다.
+
+
+유용한 명령어
+=============
+
+cp FILE DIRNAME
+  FILE을 DIRNAME 디렉터리로 복사합니다.
+  참고: 'cp'는 "copy"의 약자입니다.
+
+cp FILE1 FILE2 ... DIRNAME
+  여러 파일을 한 번에 대상 디렉터리로 복사할 수도 있습니다.
+
+
+참고
+----
+
+깃발(standard) 외의 다른 파일(갑옷, 방패, 사슴 머리 장식)은 복사하지 마세요.

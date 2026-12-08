@@ -485,6 +485,10 @@ __gsh_clean() {
   then
     mission_source "$MISSION_DIR/clean.sh"
   fi
+  if [ "$GSH_LAST_ACTION" != "check_false" ] && [ "$GSH_LAST_ACTION" != "assert" ]
+  then
+    rm -f "$GSH_TMP/hint_step_$MISSION_NB"
+  fi
   unset GSH_LAST_ACTION
 }
 
@@ -653,7 +657,7 @@ gsh() {
   if [ -z "$cmd" ]
   then
         echo "$(eval_gettext "Error: no gsh command given.")" >&2
-        echo "$(eval_gettext "Use one of the following commands:")  check, goal, help, reset" >&2
+        echo "$(eval_gettext "Use one of the following commands:")  check, goal, hint, help, reset" >&2
         export TEXTDOMAIN=$_TEXTDOMAIN
         unset _TEXTDOMAIN
         return 1
@@ -748,7 +752,7 @@ gsh() {
         ret=$?
       else
         echo "$(eval_gettext "Error: unknown gsh command '\$cmd'.")" >&2
-        echo "$(eval_gettext "Use one of the following commands:")  check, goal, help, reset" >&2
+        echo "$(eval_gettext "Use one of the following commands:")  check, goal, hint, help, reset" >&2
         export TEXTDOMAIN=$_TEXTDOMAIN
         unset _TEXTDOMAIN
         return 1
