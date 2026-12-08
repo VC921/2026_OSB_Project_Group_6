@@ -148,12 +148,9 @@ END {
     printf("       %s\n", colorize(_("KEEP GOING, ADVENTURER!"), 3));
     print "========================================\n";
 
-    print _("MISSION HISTORY");
-    printf(_("total time: %s") "\n", human_time(last_time - start_time));
-    fmt = _n("game time: %s in %d session",
-             "game time: %s in %d sessions",
-             nb_restart);
-    printf(fmt "\n", human_time(game_time), nb_restart);
+    if (nb_auto_passed || nb_skipped || nb_cancelled || auth_failure) {
+        print _("OTHER RECORDS");
+    }
 
     if (nb_auto_passed) {
         fmt = _n("%d mission passed using the auto.sh script:",
@@ -163,20 +160,6 @@ END {
         for (i=0; i< nb_auto_passed; i++) {
             if (i > 0) printf(", ");
             printf("%d", auto_passed[i]);
-        }
-        printf("\n");
-    }
-
-    if (nb_passed) {
-        fmt = _n("%d mission passed:",
-                 "%d missions passed:",
-                 nb_passed);
-        printf(fmt " ", nb_passed);
-        for (i=0; i<nb_passed; i++) {
-            if (i > 0) {
-                printf(", ");
-            }
-            printf("%d", passed[i]);
         }
         printf("\n");
     }
